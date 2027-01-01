@@ -50,6 +50,16 @@ describe('spell', function(){
   readme.load("I am going to the park with Theo today." +
               "It's going to be the bomb.");
 
+  it('keeps internal hyphens when training from text', function(){
+    var d = spell();
+    d.load({ corpus: 'Well-being well-being -word- state-of-the-art' });
+    var words = d['export']().corpus;
+    assert.strictEqual(words['well-being'], 2);
+    assert.strictEqual(words['state-of-the-art'], 1);
+    assert.strictEqual(words.word, 1);
+    assert.strictEqual(d.lucky('well-being'), 'well-being');
+  });
+
   describe('#export()', function(){
     it('[readme] should be export the load', function() {
       var exported = readme["export"]().corpus;

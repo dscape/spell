@@ -48,7 +48,7 @@ function spell_store(cb) {
 
 function spell_train(corpus,regex) {
   var match, word;
-  regex         = regex || /[a-z]+/g;
+  regex         = regex || /[a-z]+(?:-[a-z]+)*/g;
   corpus        = corpus.toLowerCase();
   while ((match = regex.exec(corpus))) {
     word        = match[0];
